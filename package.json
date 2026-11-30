@@ -1,0 +1,25 @@
+{
+  "name": "xyronix-ai",
+  "version": "1.0.0",
+  "description": "Xyronix AI - hafif yerel LLM arayüzü",
+  "main": "main.js",
+  "author": "Xyronix <dev@xyronix.local>",
+  "license": "MIT",
+  "bin": { "xyronix": "cli.js" },
+  "scripts": {
+    "start": "electron .",
+    "build:linux": "electron-builder --linux AppImage deb",
+    "build:win": "electron-builder --win nsis",
+    "build:all": "electron-builder -wl"
+  },
+  "devDependencies": { "electron": "^31.0.0", "electron-builder": "^24.13.3" },
+  "build": {
+    "appId": "ai.xyronix.app",
+    "productName": "Xyronix AI",
+    "files": ["main.js", "preload.js", "index.html", "models.json", "cli.js"],
+    "extraResources": [{ "from": "bin", "to": "bin" }],
+    "linux": { "target": ["AppImage", "deb"], "category": "Utility", "maintainer": "Xyronix <dev@xyronix.local>" },
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}

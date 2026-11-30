@@ -1,0 +1,63 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Xyronix AI</title>
+<style>
+:root{--bg:#0e0f13;--p:#16181f;--b:#262a35;--t:#e8eaf0;--m:#8b90a0;--a:#7c6cff}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6f9;--p:#fff;--b:#dcdde5;--t:#1b1d24;--m:#6a6f80}}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;background:var(--bg);color:var(--t);font:14px system-ui,sans-serif}
+#side{width:250px;background:var(--p);border-right:1px solid var(--b);display:flex;flex-direction:column;padding:10px;gap:8px;overflow:auto}
+h1{font-size:16px;margin:4px 0;color:var(--a)}button,select,input,textarea{background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:8px;padding:7px 10px;font:inherit}
+button{cursor:pointer}button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.it{padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--m)}.it.on,.it:hover{background:var(--bg);color:var(--t)}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}#bar{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--b);align-items:center}
+#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:760px;padding:10px 14px;border-radius:12px;white-space:pre-wrap;line-height:1.5}.u{align-self:flex-end;background:var(--a);color:#fff}.a{background:var(--p);border:1px solid var(--b)}
+#in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--b)}#in textarea{flex:1;resize:none;height:44px}
+#term{display:none;height:200px;border-top:1px solid var(--b);background:#000;color:#9f9;font:12px monospace;padding:8px;overflow:auto;white-space:pre-wrap}
+#tin{width:100%;background:#000;color:#9f9;border:0;font:12px monospace}
+#models{display:none;position:fixed;inset:40px;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:16px;overflow:auto;z-index:9}
+.row{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid var(--b)}.row b{flex:1}
+</style></head><body>
+<div id="side"><h1>⚡ Xyronix AI</h1><button class="pri" onclick="newChat()">+ Yeni sohbet</button>
+<select id="ws" onchange="renderList()"></select><button onclick="addWs()">+ Çalışma alanı</button><div id="list"></div>
+<div style="margin-top:auto;color:var(--m);font-size:12px" id="hw"></div></div>
+<div id="main"><div id="bar"><select id="msel"></select><button class="pri" id="lb" onclick="loadModel()">Yükle</button>
+<button onclick="openModels()">Modeller</button><select id="ctx"><option>1024</option><option selected>2048</option><option>4096</option></select>
+<span id="st" style="color:var(--m);flex:1"></span><button onclick="toggleTerm()">Terminal</button></div>
+<div id="msgs"></div><div id="term"><div id="tout"></div>$ <input id="tin" placeholder="komut yaz, Enter"></div>
+<div id="in"><button id="mic" onclick="listen()">🎤</button><button id="spk" onclick="speak=!speak;this.style.opacity=speak?1:.4">🔊</button>
+<textarea id="box" placeholder="Mesaj yaz..."></textarea><button class="pri" id="send" onclick="send()">Gönder</button></div></div>
+<div id="models"><button onclick="models.style.display='none'" style="float:right">Kapat</button><h3>Model kataloğu</h3><div id="cat"></div>
+<button onclick="imp()">Kendi .gguf dosyanı ekle</button></div>
+<script>
+let S=JSON.parse(localStorage.xy||'{"ws":["Genel"],"chats":[]}'),cur=null,sysP='',speak=false,busy=false,ctl;
+const $=i=>document.getElementById(i),save=()=>localStorage.xy=JSON.stringify(S);
+const API=()=>'http://127.0.0.1:8765/v1/chat/completions';
+function renderWs(){ws.innerHTML=S.ws.map(w=>`<option>${w}</option>`).join('')}
+function addWs(){const n=prompt('Alan adı');if(n){S.ws.push(n);save();renderWs();ws.value=n;renderList()}}
+function renderList(){list.innerHTML='';S.chats.filter(c=>c.ws===ws.value).forEach(c=>{const d=document.createElement('div');d.className='it'+(c===cur?' on':'');d.textContent=c.title;d.onclick=()=>{cur=c;show();renderList()};list.appendChild(d)})}
+function newChat(){cur={ws:ws.value,title:'Yeni sohbet',h:[]};S.chats.unshift(cur);save();show();renderList()}
+function bubble(r,t){const d=document.createElement('div');d.className='m '+(r=='user'?'u':'a');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e9;return d}
+function show(){msgs.innerHTML='';cur.h.forEach(m=>bubble(m.role,m.content))}
+async function send(){if(busy){ctl.abort();return}const t=box.value.trim();if(!t)return;if(!cur)newChat();box.value='';
+ cur.h.push({role:'user',content:t});if(cur.title=='Yeni sohbet')cur.title=t.slice(0,28);bubble('user',t);const o=bubble('assistant','…');let out='';busy=true;send.textContent='Dur';ctl=new AbortController();
+ try{const r=await fetch(API(),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({stream:true,messages:[...(sysP?[{role:'system',content:sysP}]:[]),...cur.h.slice(-12)]})});
+ const rd=r.body.getReader(),dc=new TextDecoder();let buf='';for(;;){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value);const ls=buf.split('\n');buf=ls.pop();
+ for(const l of ls)if(l.startsWith('data: {')){out+=JSON.parse(l.slice(6)).choices[0].delta.content||'';o.textContent=out;msgs.scrollTop=1e9}}}
+ catch(e){if(!out)o.textContent='⚠ Model yüklü değil. Üstten model seçip "Yükle"ye bas.'}
+ cur.h.push({role:'assistant',content:out});save();renderList();busy=false;send.textContent='Gönder';
+ if(speak&&out){const u=new SpeechSynthesisUtterance(out);u.lang=/[çğıöşü]/i.test(out)?'tr-TR':'en-US';speechSynthesis.speak(u)}}
+box.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Bu sistemde ses tanıma yok');const r=new R();r.lang='tr-TR';mic.textContent='🔴';
+ r.onresult=e=>{box.value=e.results[0][0].transcript;send()};r.onerror=()=>alert('Ses tanıma çalışmadı (internet gerekebilir).');r.onend=()=>mic.textContent='🎤';r.start()}
+async function refresh(){const l=await xy.local(),c=await xy.catalog();msel.innerHTML=l.map(f=>{const m=c.find(x=>x.file==f);return`<option value="${f}">${m?m.name:f}</option>`}).join('')||'<option value="">(model yok)</option>';
+ cat.innerHTML=c.map(m=>`<div class="row"><b>${m.name}</b><span>${m.size} · RAM ${m.ram}</span><button id="d-${m.id}" onclick='dl(${JSON.stringify(m)})'>${m.local?'İndirildi ✓':'İndir'}</button></div>`).join('')}
+async function dl(m){const b=$('d-'+m.id);b.textContent='%0';await xy.pull(m);await refresh()}
+async function imp(){if(await xy.import())refresh()}
+function openModels(){models.style.display='block';refresh()}
+async function loadModel(){if(!msel.value)return openModels();st.textContent='Yükleniyor...';const c=(await xy.catalog()).find(x=>x.file==msel.value);sysP=c&&c.system||'';
+ st.textContent=(await xy.load(msel.value,+ctx.value))?'Hazır ✓ '+msel.selectedOptions[0].text:'Başlatılamadı (bin/ içinde llama-server var mı?)'}
+function toggleTerm(){term.style.display=term.style.display=='block'?'none':'block';tin.focus()}
+tin.onkeydown=async e=>{if(e.key!='Enter')return;const c=tin.value;tin.value='';tout.textContent+='$ '+c+'\n';
+ if(c.startsWith('/ask ')){box.value=c.slice(5);send();return}tout.textContent+=await xy.sh(c)+'\n';term.scrollTop=1e9}
+xy.on('progress',d=>{const b=$('d-'+d.id);if(b)b.textContent='%'+(d.p*100).toFixed(0)});
+xy.hw().then(h=>hw.textContent=`RAM ${h.ram} GB · ${h.cores} çekirdek`);renderWs();renderList();refresh();
+</script></body></html>
