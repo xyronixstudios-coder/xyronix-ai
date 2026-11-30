@@ -11,11 +11,13 @@ jobs:
         with: { node-version: 20 }
       - name: llama.cpp indir
         run: |
-          gh release view -R ggml-org/llama.cpp --json assets -q '.assets[].name'
-          gh release download -R ggml-org/llama.cpp -p '*ubuntu-x64*' -D "$RUNNER_TEMP/dl"
+          for T in $(gh release list -R ggml-org/llama.cpp -L 10 --json tagName -q '.[].tagName'); do
+            if gh release view "$T" -R ggml-org/llama.cpp --json assets -q '.assets[].name' | grep -q 'bin-ubuntu-x64.tar.gz'; then TAG=$T; break; fi
+          done
+          echo "Etiket: $TAG"
+          gh release download "$TAG" -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.tar.gz' -D "$RUNNER_TEMP/dl"
           mkdir -p "$RUNNER_TEMP/l"
-          find "$RUNNER_TEMP/dl" -name '*.zip' -exec unzip -o {} -d "$RUNNER_TEMP/l" \;
-          find "$RUNNER_TEMP/dl" -name '*.tar.gz' -exec tar -xzf {} -C "$RUNNER_TEMP/l" \;
+          tar -xzf "$RUNNER_TEMP"/dl/*.tar.gz -C "$RUNNER_TEMP/l"
           S=$(find "$RUNNER_TEMP/l" -name llama-server | head -1)
           cp -r "$(dirname "$S")"/* bin/
           ls bin
@@ -35,9 +37,12 @@ jobs:
       - name: llama.cpp indir
         shell: bash
         run: |
-          gh release view -R ggml-org/llama.cpp --json assets -q '.assets[].name'
-          gh release download -R ggml-org/llama.cpp -p '*win-cpu-x64*' -D "$RUNNER_TEMP/dl"
-          for f in "$RUNNER_TEMP"/dl/*.zip; do 7z x -y "-o$RUNNER_TEMP/l" "$f"; done
+          for T in $(gh release list -R ggml-org/llama.cpp -L 10 --json tagName -q '.[].tagName'); do
+            if gh release view "$T" -R ggml-org/llama.cpp --json assets -q '.assets[].name' | grep -q 'bin-win-cpu-x64.zip'; then TAG=$T; break; fi
+          done
+          echo "Etiket: $TAG"
+          gh release download "$TAG" -R ggml-org/llama.cpp -p '*bin-win-cpu-x64.zip' -D "$RUNNER_TEMP/dl"
+          7z x -y "-o$RUNNER_TEMP/l" "$RUNNER_TEMP"/dl/*.zip
           S=$(find "$RUNNER_TEMP/l" -name llama-server.exe | head -1)
           cp -r "$(dirname "$S")"/* bin/
           ls bin
