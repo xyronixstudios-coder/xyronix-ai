@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+env:
+  GH_TOKEN: ${{ github.token }}
 jobs:
   linux:
     runs-on: ubuntu-latest
@@ -7,10 +9,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - name: llama.cpp indir
         run: |
-          gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.zip' -D /tmp
-          unzip -o /tmp/*.zip -d /tmp/l && cp -r $(dirname $(find /tmp/l -name llama-server))/* bin/
+          gh release view -R ggml-org/llama.cpp --json assets -q '.assets[].name'
+          gh release download -R ggml-org/llama.cpp -p '*ubuntu-x64*' -D "$RUNNER_TEMP/dl"
+          mkdir -p "$RUNNER_TEMP/l"
+          find "$RUNNER_TEMP/dl" -name '*.zip' -exec unzip -o {} -d "$RUNNER_TEMP/l" \;
+          find "$RUNNER_TEMP/dl" -name '*.tar.gz' -exec tar -xzf {} -C "$RUNNER_TEMP/l" \;
+          S=$(find "$RUNNER_TEMP/l" -name llama-server | head -1)
+          cp -r "$(dirname "$S")"/* bin/
+          ls bin
       - run: npm i && npm run build:linux
       - uses: actions/upload-artifact@v4
         with:
@@ -24,11 +32,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - name: llama.cpp indir
         shell: bash
         run: |
-          gh release download -R ggml-org/llama.cpp -p '*bin-win-cpu-x64.zip' -D /tmp
-          unzip -o /tmp/*.zip -d /tmp/l && cp -r /tmp/l/* bin/
+          gh release view -R ggml-org/llama.cpp --json assets -q '.assets[].name'
+          gh release download -R ggml-org/llama.cpp -p '*win-cpu-x64*' -D "$RUNNER_TEMP/dl"
+          for f in "$RUNNER_TEMP"/dl/*.zip; do 7z x -y "-o$RUNNER_TEMP/l" "$f"; done
+          S=$(find "$RUNNER_TEMP/l" -name llama-server.exe | head -1)
+          cp -r "$(dirname "$S")"/* bin/
+          ls bin
       - run: npm i && npm run build:win
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: "dist/*.exe" }
