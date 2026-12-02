@@ -1,6 +1,6 @@
 {
   "name": "xyronix-ai",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Xyronix AI - Xyronix Studios",
   "main": "main.js",
   "author": "Xyronix Studios <dev@xyronix.local>",
@@ -31,7 +31,8 @@
       "kb.json",
       "models.json",
       "cli.js",
-      "build/icon.png"
+      "build/icon.png",
+      "ui/**"
     ],
     "extraResources": [
       {
@@ -58,11 +59,7 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
-    "asarUnpack": [
-      "node_modules/tesseract.js/**",
-      "node_modules/tesseract.js-core/**",
-      "node_modules/@tesseract.js-data/**"
-    ]
+    "asar": false
   },
   "dependencies": {
     "tesseract.js": "^5.1.1",

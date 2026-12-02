@@ -1,70 +1,6 @@
-<!doctype html><html lang="tr" data-t="light"><head><meta charset="utf-8"><title>Xyronix AI</title>
-<style>
-html[data-t=light]{--bg:#faf9f5;--panel:#f3f1ea;--card:#fff;--bd:#e6e3d8;--tx:#1f1e1d;--mut:#6f6d66;--hv:#ebe8dd;--sh:0 4px 24px #0000000d}
-html[data-t=dark]{--bg:#262624;--panel:#1f1e1d;--card:#30302e;--bd:#40403c;--tx:#f5f4ee;--mut:#a3a199;--hv:#3a3936;--sh:0 4px 24px #0006}
-:root{--accent:#d97757}*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,"Segoe UI",Inter,sans-serif;overflow:hidden}
-.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
-svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-svg.logo{width:30px;height:30px;flex:none}svg.logo.xl{width:56px;height:56px}
-button,input,select,textarea{font:inherit;color:inherit}.mut,small{color:var(--mut)}
-.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--bd);background:var(--card);padding:8px 14px;border-radius:10px;cursor:pointer}
-.btn:hover{background:var(--hv)}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{filter:brightness(1.07)}.btn.big{padding:12px 30px;font-weight:600;margin-top:8px}
-input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px}
-#app{display:flex;height:100vh}#side{width:264px;flex:none;background:var(--panel);display:flex;flex-direction:column;padding:12px;gap:8px;border-right:1px solid var(--bd)}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 10px}.brand b{display:block;line-height:1.1;font:600 1.15rem Georgia,serif}.brand small{font-size:.72rem}
-.newc{display:flex;gap:10px;align-items:center;background:none;border:0;color:var(--accent);font-weight:600;padding:9px 10px;border-radius:10px;cursor:pointer}.newc:hover{background:var(--hv)}
-.newc span{background:var(--accent);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}.newc svg{width:14px;height:14px}
-#wsrow{display:flex;gap:6px}#wsrow select{flex:1;min-width:0;background:var(--bg)}#wsrow .btn{padding:6px 9px}#wsin{display:none}
-#list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:1px}
-.it{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--mut);font-size:.92rem}
-.it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it:hover,.it.on{background:var(--hv);color:var(--tx)}.it button{opacity:0;background:none;border:0;color:var(--mut);cursor:pointer}.it:hover button{opacity:1}
-nav{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--bd);padding-top:8px}
-nav button{display:flex;gap:10px;align-items:center;background:none;border:0;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--mut)}
-nav button:hover,nav button.on{background:var(--hv);color:var(--tx)}.foot{font-size:.72rem;color:var(--mut);padding:2px 6px}
-main{flex:1;min-width:0;display:flex}.page{display:none;flex:1;flex-direction:column;min-width:0;min-height:0}.page.on{display:flex}
-.top{display:flex;align-items:center;gap:10px;padding:10px 20px}.top h2{margin:0;font:500 1rem system-ui;flex:1;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#scroll{flex:1;overflow:auto}.wrap{max-width:760px;margin:0 auto;padding:10px 20px 20px}
-.hero{text-align:center;padding:9vh 0 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.hero h1{font:400 2.5rem/1.2 Georgia,"Times New Roman",serif;margin:14px 0 4px;letter-spacing:-.01em}.grad{color:var(--accent)}
-.sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
-.sg{display:flex;gap:8px;align-items:center;padding:8px 14px;cursor:pointer;border-radius:99px;font-size:.9rem;color:var(--mut);background:none}.sg:hover{background:var(--hv);color:var(--tx)}.sg svg{width:16px;height:16px}
-.msg{margin:22px 0}.msg.user{display:flex;justify-content:flex-end}
-.ub{background:var(--hv);padding:10px 16px;border-radius:16px;max-width:82%;overflow-wrap:anywhere}.uimg{display:block;max-width:260px;border-radius:10px;margin-bottom:8px}
-.ab{overflow-wrap:anywhere;font-size:1.02rem;line-height:1.7}.act{opacity:0;display:flex;gap:2px;margin-top:4px}.msg:hover .act{opacity:1}
-.act button{background:none;border:0;color:var(--mut);cursor:pointer;padding:5px;border-radius:7px}.act button:hover{background:var(--hv)}
-.ab h3,.ab h4{margin:14px 0 4px;font-family:Georgia,serif}.ab ul,.ab ol{margin:6px 0;padding-left:22px}.ab code{background:var(--hv);padding:1px 6px;border-radius:5px;font:.88em ui-monospace,Consolas,monospace}
-.cb{margin:10px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#1f1e1d;color:#e9e7df}
-.ch{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#2a2927;font-size:.78rem;color:#a3a199}
-.ch button{background:none;border:0;color:#c7c4ba;cursor:pointer;margin-left:10px;font-size:.78rem}.ch button:hover{color:#fff}
-.cb pre{margin:0;padding:12px;overflow:auto;font:.86rem/1.5 ui-monospace,Consolas,monospace;color:#e9e7df}
-.dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--accent);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes bl{50%{opacity:.25}}
-#comp{padding:0 20px 14px}#cbox{max-width:760px;margin:0 auto;padding:12px 14px 10px;border-radius:22px;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh)}
-#cbox:focus-within{border-color:var(--accent)}#box{border:0;background:none;resize:none;max-height:180px;padding:4px 4px;width:100%;font-size:1.02rem}
-.crow{display:flex;align-items:center;gap:4px}.crow .sp{flex:1}.ib{background:none;border:0;color:var(--mut);padding:8px;border-radius:9px;cursor:pointer;display:inline-flex}.ib:hover{background:var(--hv);color:var(--tx)}.ib.rec{color:#ef4444}
-.sendb{background:var(--accent);color:#fff;border-radius:10px;padding:8px 10px;margin-left:4px}.sendb:hover{background:var(--accent);color:#fff;filter:brightness(1.07)}
-.pill{display:inline-flex;gap:7px;align-items:center;padding:5px 11px;border-radius:99px;cursor:pointer;font-size:.82rem;color:var(--mut)}.pill:hover{background:var(--hv)}
-.pill i{width:8px;height:8px;border-radius:50%;background:#999}.pill.ready i{background:#34d399}.pill.load i{background:#fbbf24;animation:bl 1s infinite}
-#chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:flex;gap:6px;align-items:center;background:var(--hv);border-radius:10px;padding:4px 8px;font-size:.82rem}.chip img{height:34px;border-radius:5px}.chip button{background:none;border:0;cursor:pointer;color:var(--mut)}
-.note{text-align:center;font-size:.72rem;color:var(--mut);margin-top:8px}
-.pb{padding:20px;overflow:auto;flex:1}.pb .in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.mc{display:flex;align-items:center;gap:14px;padding:14px 16px}.mc.act{border-color:var(--accent)}.mi{flex:1;display:flex;flex-direction:column}.mi em{font-style:normal;font-size:.72rem;color:var(--accent);margin-top:2px}
-.sec{padding:16px 18px;display:flex;flex-direction:column;gap:8px}.sec h3{margin:0 0 4px;font-family:Georgia,serif;font-weight:500}.sec label{font-size:.85rem;color:var(--mut);margin-top:4px}.sec .chk{display:flex;gap:8px;align-items:center;color:var(--tx)}
-.seg{display:flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;width:fit-content}.seg button{background:none;border:0;padding:7px 16px;cursor:pointer}.seg button.on{background:var(--accent);color:#fff}
-.sws{display:flex;gap:10px;align-items:center}.sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw.on{outline:2px solid var(--tx);outline-offset:2px}.sws input{padding:0;width:34px;height:30px}
-#tout{flex:1;overflow:auto;background:#1a1918;color:#e0ded6;font:.86rem/1.5 ui-monospace,Consolas,monospace;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
-#trow{display:flex;gap:8px;background:#1a1918;padding:0 18px 14px;font:.86rem ui-monospace,Consolas,monospace;color:#e0ded6}
-#tp{color:#7ee0a0;white-space:nowrap}#tin{flex:1;background:none;border:0;padding:0;color:#e0ded6;font:inherit;outline:none}.terr{color:#ff8a8a}.tc{color:#e9a07f}
-#ob{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:50;text-align:center}
-#ob .box{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:420px;width:90%}#ob h1{margin:12px 0 0;font:400 2rem Georgia,serif}#ob input{width:100%;text-align:center;font-size:1.1rem;padding:12px}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);padding:10px 18px;border-radius:12px;display:none;z-index:60;box-shadow:var(--sh)}
-html.dense .msg{margin:12px 0}
-@media(max-width:860px){#side{width:200px}}
-</style></head><body>
-<svg width="0" height="0" style="position:absolute"><defs></defs>
-<symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/></symbol>
+<!doctype html><html lang="en" data-t="dark" data-s="aurora"><head><meta charset="utf-8"><title>Xyronix AI</title><link rel="stylesheet" href="ui/style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="url(#lg)"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></symbol>
 <symbol id="i-term" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8"/></symbol>
@@ -82,155 +18,52 @@ html.dense .msg{margin:12px 0}
 <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
-<div id="app"><aside id="side">
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-studio" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-pick" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></symbol></svg>
+<div id="bg"><i></i><i></i><i></i></div>
+<div id="app"><aside id="side" class="glass">
 <div class="brand"><svg class="logo"><use href="#logo"/></svg><div><b>Xyronix AI</b><small>Xyronix Studios</small></div></div>
-<button class="newc" onclick="newChat()"><span><svg class="i"><use href="#i-plus"/></svg></span>Yeni sohbet</button>
-<div id="wsrow"><select id="ws" onchange="renderList()"></select><button class="btn" onclick="wsAsk()" title="Çalışma alanı ekle"><svg class="i"><use href="#i-plus"/></svg></button></div>
-<input id="wsin" placeholder="Alan adı + Enter"><div id="list"></div>
-<nav><button data-p="chat" onclick="showPage('chat')"><svg class="i"><use href="#i-chat"/></svg>Sohbet</button>
-<button data-p="term" onclick="showPage('term')"><svg class="i"><use href="#i-term"/></svg>Terminal</button>
-<button data-p="models" onclick="showPage('models')"><svg class="i"><use href="#i-cube"/></svg>Modeller</button>
-<button data-p="set" onclick="showPage('set')"><svg class="i"><use href="#i-set"/></svg>Ayarlar</button></nav>
+<button class="newc" onclick="newChat()"><svg class="i"><use href="#i-plus"/></svg><span data-i="new"></span></button>
+<div id="wsrow"><select id="ws" onchange="renderList()"><option value=""></option></select><button class="btn" onclick="wsAsk()"><svg class="i"><use href="#i-plus"/></svg></button></div>
+<input id="wsin" placeholder="…"><div id="list"></div>
+<nav><button data-p="chat" onclick="showPage('chat')"><svg class="i"><use href="#i-chat"/></svg><span data-i="chat"></span></button>
+<button data-p="studio" onclick="showPage('studio')"><svg class="i"><use href="#i-studio"/></svg><span data-i="studio"></span></button>
+<button data-p="proj" onclick="showPage('proj')"><svg class="i"><use href="#i-folder"/></svg><span data-i="projects"></span></button>
+<button data-p="term" onclick="showPage('term')"><svg class="i"><use href="#i-term"/></svg><span data-i="term"></span></button>
+<button data-p="models" onclick="showPage('models')"><svg class="i"><use href="#i-cube"/></svg><span data-i="models"></span></button>
+<button data-p="set" onclick="showPage('set')"><svg class="i"><use href="#i-set"/></svg><span data-i="set"></span></button></nav>
 <div class="foot" id="hw"></div></aside>
 <main>
-<section class="page on" id="p-chat"><div class="top"><h2 id="ctitle"></h2>
-<button class="ib" id="spkb" title="Yanıtları sesli oku" onclick="setv('speak',!S.set.speak);spkUi()"><svg class="i"><use href="#i-spk"/></svg></button></div>
+<section class="page on" id="p-chat"><div class="top"><h2 id="ctitle"></h2><button class="ib" id="spkb" onclick="setv('speak',!S.set.speak);spkUi()"><svg class="i"><use href="#i-spk"/></svg></button></div>
 <div id="scroll"><div class="wrap" id="msgs"></div></div>
-<div id="comp"><div id="cbox"><div id="chips"></div><textarea id="box" rows="1" placeholder="Bugün nasıl yardımcı olabilirim?"></textarea>
-<div class="crow"><button class="ib" title="Dosya ekle" onclick="$('fi').click()"><svg class="i"><use href="#i-clip"/></svg></button>
-<button class="ib" title="Ekrandan alan seç (Ctrl+Shift+X)" onclick="snap()"><svg class="i"><use href="#i-scan"/></svg></button>
-<button class="ib" id="mic" title="Sesle konuş" onclick="listen()"><svg class="i"><use href="#i-mic"/></svg></button><span class="sp"></span>
-<span class="pill" id="pill" onclick="showPage('models')"><i></i><span id="ptxt">Kapalı</span></span>
+<div id="comp"><div id="cbox" class="glass"><div id="chips"></div><textarea id="box" rows="1" data-ph="ph"></textarea>
+<div class="crow"><button class="ib" data-ti="attach" onclick="$('fi').click()"><svg class="i"><use href="#i-clip"/></svg></button>
+<button class="ib" data-ti="scan" onclick="snap()"><svg class="i"><use href="#i-scan"/></svg></button>
+<button class="ib" id="mic" data-ti="mic" onclick="listen()"><svg class="i"><use href="#i-mic"/></svg></button><span class="sp"></span>
+<span class="pill" id="pill" onclick="showPage('models')"><i></i><span id="ptxt"></span></span>
 <button class="ib sendb" id="sendb" onclick="send()"><svg class="i"><use href="#i-send"/></svg></button></div></div>
-<div class="note">Xyronix 1a cihazında çalışır. Verilerin dışarı çıkmaz.</div><input type="file" id="fi" multiple hidden></div></section>
-<section class="page" id="p-term"><div class="top"><h2>Terminal <small id="tcwd"></small></h2><button class="btn" onclick="$('tout').innerHTML=''">Temizle</button><button class="btn" onclick="trun&&xy.kill(trun)">Durdur</button></div>
+<div class="note" data-i="note"></div><input type="file" id="fi" multiple hidden></div></section>
+<section class="page" id="p-studio"><div class="top"><h2><svg class="i"><use href="#i-studio"/></svg><span data-i="studio"></span></h2><select id="psel" onchange="openProj(S.proj.find(p=>p.id==this.value))"></select><button class="btn pri" onclick="newProj()"><svg class="i"><use href="#i-plus"/></svg><span data-i="new_proj"></span></button></div>
+<div class="st"><div class="stl glass"><div id="slog"></div><div id="schips"></div><div class="srow"><textarea id="sbox" rows="2"></textarea><button class="ib sendb" id="ssend" onclick="studioAsk()"><svg class="i"><use href="#i-send"/></svg></button></div></div>
+<div class="str glass"><div class="tb"><div class="seg" id="tabs"><button data-tab="pv" class="on" data-i="preview"></button><button data-tab="cd" data-i="code"></button><button data-tab="vs" data-i="versions"></button></div><span class="sp"></span>
+<button class="ib" id="pickb" data-ti="pick" onclick="togglePick()"><svg class="i"><use href="#i-pick"/></svg></button><button class="ib" data-ti="mobile" onclick="setDev('m')"><svg class="i"><use href="#i-phone"/></svg></button><button class="ib" data-ti="desktop" onclick="setDev('d')"><svg class="i"><use href="#i-monitor"/></svg></button><button class="ib" data-ti="undo" onclick="undoV()"><svg class="i"><use href="#i-undo"/></svg></button><button class="ib" data-ti="dl_html" onclick="dlProj()"><svg class="i"><use href="#i-down"/></svg></button></div>
+<div class="tabc" id="t-pv"><div class="fr d" id="fr"><iframe id="pf" sandbox="allow-scripts"></iframe></div><div class="empty" id="pe"><svg class="logo xl"><use href="#logo"/></svg><span data-i="empty_st"></span></div></div>
+<div class="tabc" id="t-cd" hidden><textarea id="pcode" spellcheck="false"></textarea><button class="btn pri" style="width:fit-content" onclick="applyCode()" data-i="apply"></button></div>
+<div class="tabc" id="t-vs" hidden></div></div></div></section>
+<section class="page" id="p-proj"><div class="top"><h2 data-i="projects"></h2><button class="btn pri" onclick="newProj()"><svg class="i"><use href="#i-plus"/></svg><span data-i="new_proj"></span></button></div><div class="pb"><div class="pgrid" id="pgrid"></div></div></section>
+<section class="page" id="p-term"><div class="top"><h2><span data-i="term"></span><small id="tcwd"></small></h2><button class="btn" onclick="$('tout').innerHTML=''" data-i="clear"></button><button class="btn" onclick="trun&&xy.kill(trun)" data-i="stop"></button></div>
 <div id="tout"></div><div id="trow"><span id="tp"></span><input id="tin" spellcheck="false" autocomplete="off"></div></section>
-<section class="page" id="p-models"><div class="top"><h2>Modeller</h2><button class="btn" onclick="imp()"><svg class="i"><use href="#i-plus"/></svg>.gguf ekle</button></div><div class="pb"><div class="in" id="mlist"></div></div></section>
-<section class="page" id="p-set"><div class="top"><h2>Ayarlar</h2></div><div class="pb"><div class="in" id="setb"></div></div></section>
+<section class="page" id="p-models"><div class="top"><h2 data-i="models"></h2><button class="btn" onclick="imp()"><svg class="i"><use href="#i-plus"/></svg><span data-i="add_gguf"></span></button></div><div class="pb"><div class="in" id="mlist"></div></div></section>
+<section class="page" id="p-set"><div class="top"><h2 data-i="set"></h2></div><div class="pb"><div class="in" id="setb"></div></div></section>
 </main></div>
-<div id="ob"><div class="box" id="obb"></div></div><div id="toast"></div>
-<script>
-const $=i=>document.getElementById(i),F=String.fromCharCode(96).repeat(3),API='http://127.0.0.1:8765/v1/chat/completions';
-const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`,esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const D={user:{name:'',done:false},set:{theme:'light',accent:'#d97757',font:15,dense:false,ctx:4096,temp:0.6,maxTok:512,lang:'tr-TR',speak:false,sys:''},ws:['Genel'],chats:[],model:''};
-let S=Object.assign({},D,JSON.parse(localStorage.xy2||'{}'));S.set=Object.assign({},D.set,S.set);S.user=Object.assign({},D.user,S.user);
-const save=()=>{try{localStorage.xy2=JSON.stringify(S)}catch{toast('Depolama dolu: eski sohbetleri sil')}};
-let CAT=[],KB=[],cur=null,busy=false,ctl=null,files=[],status='off',HW={},tcwd='',trun=null,thist=[],hi=0,snapping=false;
-const SUG=[['info','Xyronix Studios hakkında bilgi ver'],['code','Jubatus Lite hangi bilgisayarlar için?'],['scan','Ekrandan bir alan seçip açıklat',2],['file','Yükleyeceğim dosyayı özetle',1],['term','Disk kullanımımı gösteren komutu ver ve açıkla']];
-function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4000)}
-function applyTheme(){const s=S.set,r=document.documentElement;let t=s.theme;if(t=='system')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';r.dataset.t=t;r.style.setProperty('--accent',s.accent);r.style.fontSize=s.font+'px';r.classList.toggle('dense',!!s.dense)}
-function setv(k,v){S.set[k]=v;save();applyTheme()}
-function spkUi(){$('spkb').style.color=S.set.speak?'var(--accent)':''}
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id=='p-'+n));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==n));if(n=='term')$('tin').focus();if(n=='set')renderSet();if(n=='models')refreshCat()}
-function md(t){const bl=[];t=t.replace(new RegExp(F+'(\\w*)\\n?([\\s\\S]*?)(?:'+F+'|$)','g'),(_,l,c)=>{bl.push([l,c]);return '\u0000'+(bl.length-1)+'\u0000'});
- t=esc(t).replace(/^### (.*)$/gm,'<h4>$1</h4>').replace(/^#{1,2} (.*)$/gm,'<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>')
- .replace(/^(?:[-*] .*(?:\n|$))+/gm,m=>'<ul>'+m.trim().split('\n').map(x=>'<li>'+x.slice(2)+'</li>').join('')+'</ul>')
- .replace(/^(?:\d+\. .*(?:\n|$))+/gm,m=>'<ol>'+m.trim().split('\n').map(x=>'<li>'+x.replace(/^\d+\. /,'')+'</li>').join('')+'</ol>')
- .replace(/\n/g,'<br>').replace(/(<\/h3>|<\/h4>|<\/ul>|<\/ol>)<br>/g,'$1');
- return t.replace(/\u0000(\d+)\u0000/g,(_,i)=>{const[l,c]=bl[i],run=/^(sh|bash|shell|zsh|powershell|cmd)$/i.test(l);return `<div class="cb"><div class="ch"><span>${esc(l||'kod')}</span><span><button data-copy>Kopyala</button>${run?'<button data-run>Terminalde çalıştır</button>':''}</span></div><pre>${esc(c.replace(/\n$/,''))}</pre></div>`})}
-function copy(t){try{navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Kopyalandı')}
-function say(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[#*`]/g,''));u.lang=S.set.lang;speechSynthesis.speak(u)}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const cb=b.closest('.cb');
- if(b.dataset.copy!==undefined&&cb)copy(cb.querySelector('pre').textContent);
- else if(b.dataset.run!==undefined&&cb){const c=cb.querySelector('pre').textContent.trim();if(confirm('Bu komut terminalde çalıştırılsın mı?\n\n'+c))termExec(c)}
- else if(b.dataset.cp!==undefined)copy(b.closest('.msg').querySelector('.ab').innerText);
- else if(b.dataset.sp!==undefined)say(b.closest('.msg').querySelector('.ab').innerText)});
-/* sohbet */
-function hero(){return `<div class="hero"><svg class="logo xl"><use href="#logo"/></svg><h1>Merhaba, <span class="grad">${esc(S.user.name||'dostum')}</span></h1><p class="mut">Bugün sana nasıl yardımcı olabilirim?</p><div class="sug">${SUG.map((s,i)=>`<button class="sg" onclick="sug(${i})">${ic(s[0])}<span>${esc(s[1])}</span></button>`).join('')}</div></div>`}
-function sug(i){const s=SUG[i];if(s[2]==1){$('fi').click();return}if(s[2]==2){snap();return}$('box').value=s[1];send()}
-function msgNode(m){const d=document.createElement('div');d.className='msg '+m.role;
- if(m.role=='user')d.innerHTML='<div class="ub"></div>';else d.innerHTML=`<div class="ab"></div><div class="act"><button title="Kopyala" data-cp>${ic('copy')}</button><button title="Sesli oku" data-sp>${ic('spk')}</button></div>`;
- const b=d.querySelector('.ub,.ab');b.innerHTML=(m.img?`<img class="uimg" src="${m.img}">`:'')+md(m.show||m.content);$('msgs').appendChild(d);return b}
-function renderChat(){const m=$('msgs');$('ctitle').textContent=cur?cur.title:'';if(!cur||!cur.h.length)m.innerHTML=hero();else{m.innerHTML='';cur.h.forEach(msgNode);sc()}}
-const sc=()=>{$('scroll').scrollTop=$('scroll').scrollHeight};
-function newChat(){cur=null;renderChat();renderList();showPage('chat');$('box').focus()}
-function renderWs(){$('ws').innerHTML=S.ws.map(w=>`<option>${esc(w)}</option>`).join('')}
-function wsAsk(){const i=$('wsin');i.style.display='block';i.focus()}
-$('wsin').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){S.ws.push(e.target.value.trim());save();renderWs();$('ws').value=S.ws[S.ws.length-1];e.target.value='';e.target.style.display='none';renderList()}if(e.key=='Escape')e.target.style.display='none'};
-function renderList(){const l=$('list');l.innerHTML='';S.chats.filter(c=>c.ws==$('ws').value).forEach(c=>{const d=document.createElement('div');d.className='it'+(c===cur?' on':'');d.innerHTML=`<span></span><button title="Sil">${ic('trash')}</button>`;d.firstChild.textContent=c.title;
- d.onclick=ev=>{if(ev.target.closest('button')){S.chats=S.chats.filter(x=>x!==c);if(cur===c)cur=null;save();renderChat();renderList();return}cur=c;renderChat();renderList();showPage('chat')};l.appendChild(d)})}
-function kbCtx(q){q=q.toLowerCase();const r=KB.map(c=>[c.k.reduce((n,k)=>n+(q.includes(k)?1:0),0),c]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3);return r.length?'\n\nBilgi tabanı (Xyronix Studios hakkında DOĞRU bilgi, sorulursa bunu kullan):\n'+r.map(x=>x[1].x).join('\n'):''}
-function sysPrompt(q){let m=CAT.find(x=>x.file==S.model)||{};const s=m.system||(CAT.find(x=>x.id==m.sysFrom)||{}).system||'Sen Xyronix AI asistanısın. Kullanıcının dilinde kısa, net ve doğru cevap ver.';
- return s+(S.user.name?' Kullanıcının adı '+S.user.name+'.':'')+(S.set.sys?' '+S.set.sys:'')+kbCtx(q)}
-function trimH(h,budget){let n=0;const o=[];for(let i=h.length-1;i>=0;i--){n+=h[i].content.length;if(n>budget&&o.length)break;o.unshift(h[i])}return o}
-function setSend(b){$('sendb').innerHTML=ic(b?'stop':'send')}
-async function send(){if(busy){ctl.abort();return}let text=$('box').value.trim();if(!text&&!files.length)return;
- if(status!='ready'){toast(status=='load'?'Model yükleniyor, birkaç saniye bekle':'Model kapalı. Modeller sayfasından yükle.');return}
- const hasImg=files.some(f=>f.img);if(!text&&hasImg)text='Seçtiğim ekran bölgesini açıkla ve konuyla ilgili bilgi ver.';
- let content=text,show=text,img=null;for(const f of files){if(f.img){img=f.img;content+=`\n\n[Ekrandan seçtiğim bölgenin OCR ile okunan metni]\n${F}\n${f.text||'(metin okunamadı)'}\n${F}`}else{content+=`\n\n[Dosya: ${f.name}]\n${F}\n${f.text}\n${F}`;show+=`\n\n[Dosya: ${f.name}]`}}
- files=[];chips();$('box').value='';autosize();
- if(!cur){cur={id:Date.now(),ws:$('ws').value,title:(text||'Sohbet').slice(0,32),h:[]};S.chats.unshift(cur)}
- cur.h.push({role:'user',content,show,img});renderChat();renderList();const o=msgNode({role:'assistant',content:''});o.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';sc();
- busy=true;setSend(true);ctl=new AbortController();let out='';const sp=sysPrompt(text),budget=Math.max(1500,S.set.ctx*3-sp.length-S.set.maxTok*3);
- try{const r=await fetch(API,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({stream:true,temperature:+S.set.temp,max_tokens:+S.set.maxTok,messages:[{role:'system',content:sp},...trimH(cur.h,budget).map(m=>({role:m.role,content:m.content}))]})});
-  if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader(),dc=new TextDecoder();let buf='';
-  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
-   for(const l of ls)if(l.startsWith('data: {')){try{out+=JSON.parse(l.slice(6)).choices[0].delta.content||''}catch{}o.innerHTML=md(out);sc()}}
- }catch(e){if(e.name!='AbortError'&&!out)o.textContent='Hata: '+e.message}
- if(out)cur.h.push({role:'assistant',content:out});else if(!o.textContent.startsWith('Hata'))o.textContent='(durduruldu)';
- save();busy=false;setSend(false);if(S.set.speak&&out)say(out)}
-const autosize=()=>{const b=$('box');b.style.height='auto';b.style.height=Math.min(b.scrollHeight,180)+'px'};
-$('box').oninput=autosize;$('box').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}};
-/* dosya + ekran seçimi */
-const TXT=/\.(txt|md|json|csv|log|js|ts|jsx|tsx|py|c|h|cpp|java|go|rs|sh|html|css|xml|yml|yaml|toml|ini|sql|conf)$/i;
-async function addFiles(l){const cap=Math.min(8000,S.set.ctx*1.5);for(const f of l){if(!TXT.test(f.name)&&!(f.type||'').startsWith('text/')){toast(f.name+': yalnızca metin ve kod dosyaları destekleniyor');continue}let t=await f.text();if(t.length>cap)t=t.slice(0,cap)+'\n…(kısaltıldı)';files.push({name:f.name,text:t})}chips()}
-function chips(){$('chips').innerHTML=files.map((f,i)=>`<span class="chip">${f.img?`<img src="${f.img}">`:ic('file')}${esc(f.name)}<button onclick="files.splice(${i},1);chips()">${ic('x')}</button></span>`).join('')}
-$('fi').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();showPage('chat');addFiles([...e.dataTransfer.files])});
-const thumb=u=>new Promise(res=>{const i=new Image();i.onload=()=>{const k=Math.min(1,480/i.naturalWidth),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};i.src=u});
-async function snap(){if(snapping)return;snapping=true;const r=await xy.snap();snapping=false;showPage('chat');if(r.cancel)return;if(!r.img){toast(r.error||'Ekran yakalanamadı');return}
- let t=r.text||'';if(t.length>S.set.ctx*1.2)t=t.slice(0,Math.floor(S.set.ctx*1.2))+'…';files.push({name:'Ekran seçimi',text:t,img:await thumb(r.img)});chips();
- if(r.error)toast(r.error);else if(!t)toast('Seçimde okunabilir metin bulunamadı');$('box').focus()}
-xy.on('snap:hotkey',()=>snap());
-function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Bu sistemde ses tanıma yok');const r=new R();r.lang=S.set.lang;$('mic').classList.add('rec');
- r.onresult=e=>{$('box').value=e.results[0][0].transcript;send()};r.onerror=()=>toast('Ses tanıma çalışmadı (internet gerekebilir)');r.onend=()=>$('mic').classList.remove('rec');r.start()}
-/* modeller */
-function setStatus(s,t){status=s;$('pill').className='pill '+s;$('ptxt').textContent=t}
-async function refreshCat(){CAT=await xy.catalog();renderModels()}
-function renderModels(){$('mlist').innerHTML=CAT.map(m=>`<div class="card mc ${m.file==S.model?'act':''}"><div class="mi"><b>${esc(m.name)}</b>${m.bundled?'<em>Yerleşik model</em>':''}<small>${m.size||''}${m.ram?' · RAM '+m.ram:''}</small></div>${m.local?`<button class="btn ${m.file==S.model&&status=='ready'?'':'pri'}" onclick="useModel('${m.file}')">${m.file==S.model&&status=='ready'?'Aktif':'Yükle'}</button>`:`<button class="btn pri" id="d-${m.id}" onclick="dl('${m.id}')">${ic('down')}İndir</button>`}</div>`).join('')}
-async function dl(id){const m=CAT.find(x=>x.id==id);$('d-'+id).textContent='%0';try{await xy.pull(m);toast(m.name+' indirildi')}catch(e){toast('İndirilemedi: '+e.message)}refreshCat()}
-async function imp(){if(await xy.import())refreshCat()}
-async function useModel(f){S.model=f;save();setStatus('load','Yükleniyor…');renderModels();const r=await xy.load(f,+S.set.ctx);const m=CAT.find(x=>x.file==f);
- setStatus(r.ok?'ready':'off',r.ok?(m?m.name:f):'Kapalı');if(!r.ok)toast(r.error);renderModels()}
-xy.on('progress',d=>{const b=$('d-'+d.id);if(b)b.textContent='%'+(d.p*100).toFixed(0)});xy.on('engine',d=>{setStatus('off','Kapalı');toast(d.error)});
-/* terminal */
-const tpr=()=>{const h=HW.home||'';let c=tcwd||h;if(h&&c.startsWith(h))c='~'+c.slice(h.length);return(HW.user||'user')+'@xyronix:'+c+'$'};
-function updP(){$('tp').textContent=tpr();$('tcwd').textContent=tcwd}
-function ansi(s){const C={30:'#6b7186',31:'#ff6b6b',32:'#5fe08a',33:'#f2c94c',34:'#6ea8fe',35:'#d68cff',36:'#5fd7d7',37:'#e5e7ee',90:'#8a90a3',91:'#ff8a8a',92:'#86efac',93:'#fde68a',94:'#93c5fd',95:'#e9a8ff',96:'#7ee7e7',97:'#fff'};let open=0;
- s=esc(s.replace(/\x1b\[[0-9;?]*[A-HJKSTfhlnsu]/g,'')).replace(/\x1b\[([0-9;]*)m/g,(_,c)=>{const cs=c.split(';');if(!c||cs[0]==='0'){const o='</span>'.repeat(open);open=0;return o}let o='';for(const k of cs){if(C[k]){o+=`<span style="color:${C[k]}">`;open++}else if(k==='1'){o+='<span style="font-weight:700">';open++}}return o});return s+'</span>'.repeat(open)}
-function addT(h){const t=$('tout');t.insertAdjacentHTML('beforeend',h);t.scrollTop=t.scrollHeight}
-async function termExec(cmd){showPage('term');if(!cmd.trim())return;if(trun){toast('Çalışan bir komut var (Ctrl+C ile durdur)');return}
- if(cmd.trim()=='clear'){$('tout').innerHTML='';return}thist.push(cmd);hi=thist.length;addT(`<span style="color:#7ee0a0">${esc(tpr())}</span> ${esc(cmd)}\n`);
- const id='t'+Date.now();trun=id;const r=await xy.run(id,cmd,tcwd);tcwd=r.cwd;if(r.instant)trun=null;updP()}
-xy.on('term:data',d=>addT(ansi(d.s)));xy.on('term:done',d=>{if(d.code)addT(`<span class="terr">[çıkış kodu ${d.code}]</span>\n`);trun=null;updP();$('tin').focus()});
-$('tin').onkeydown=e=>{const i=e.target;if(e.key=='Enter'){const c=i.value;i.value='';termExec(c)}
- else if(e.key=='ArrowUp'){e.preventDefault();if(hi>0)i.value=thist[--hi]||''}else if(e.key=='ArrowDown'){e.preventDefault();hi=Math.min(hi+1,thist.length);i.value=thist[hi]||''}
- else if(e.ctrlKey&&e.key=='c'&&trun){xy.kill(trun);addT('<span class="terr">^C</span>\n')}else if(e.ctrlKey&&e.key=='l'){e.preventDefault();$('tout').innerHTML=''}};
-$('p-term').onclick=()=>{if(!getSelection().toString())$('tin').focus()};
-/* ayarlar */
-function renderSet(){const s=S.set,sw=['#d97757','#7c6cff','#3b82f6','#10b981','#f59e0b','#ec4899'],sel=(a,v)=>a.map(n=>`<option ${v==n?'selected':''}>${n}</option>`).join('');
- $('setb').innerHTML=`<div class="card sec"><h3>Profil</h3><label>Adın</label><input value="${esc(S.user.name)}" oninput="S.user.name=this.value;save()"></div>
-<div class="card sec"><h3>Görünüm</h3><label>Tema</label><div class="seg">${[['light','Açık'],['dark','Koyu'],['system','Sistem']].map(t=>`<button class="${s.theme==t[0]?'on':''}" onclick="setv('theme','${t[0]}');renderSet()">${t[1]}</button>`).join('')}</div>
-<label>Vurgu rengi</label><div class="sws">${sw.map(c=>`<button class="sw ${s.accent==c?'on':''}" style="background:${c}" onclick="setv('accent','${c}');renderSet()"></button>`).join('')}<input type="color" value="${s.accent}" onchange="setv('accent',this.value);renderSet()"></div>
-<label>Yazı boyutu: <b>${s.font}px</b></label><input type="range" min="13" max="19" value="${s.font}" oninput="setv('font',+this.value);this.previousElementSibling.querySelector('b').textContent=this.value+'px'">
-<label class="chk"><input type="checkbox" ${s.dense?'checked':''} onchange="setv('dense',this.checked)"> Sıkı yerleşim</label></div>
-<div class="card sec"><h3>Model ve hız</h3><label>Bağlam uzunluğu (düşük RAM için küçük tut)</label><select onchange="setv('ctx',+this.value);useModel(S.model)">${sel([1024,2048,4096,8192],s.ctx)}</select>
-<label>En uzun yanıt (kısa = daha hızlı)</label><select onchange="setv('maxTok',+this.value)">${sel([128,256,512,1024],s.maxTok)}</select>
-<label>Yaratıcılık: <b>${s.temp}</b></label><input type="range" min="0" max="1.5" step="0.1" value="${s.temp}" oninput="setv('temp',+this.value);this.previousElementSibling.querySelector('b').textContent=this.value">
-<label>Ek sistem talimatı</label><textarea rows="3" oninput="setv('sys',this.value)" placeholder="Örn: Hep resmi bir dille cevap ver.">${esc(s.sys)}</textarea></div>
-<div class="card sec"><h3>Ses ve ekran</h3><label>Ses dili</label><select onchange="setv('lang',this.value)">${[['tr-TR','Türkçe'],['en-US','English']].map(l=>`<option value="${l[0]}" ${s.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select>
-<label class="chk"><input type="checkbox" ${s.speak?'checked':''} onchange="setv('speak',this.checked);spkUi()"> Yanıtları sesli oku</label><small>Ekran seçimi kısayolu: Ctrl+Shift+X</small></div>
-<div class="card sec"><button class="btn" onclick="if(confirm('Tüm sohbetler ve ayarlar silinsin mi?')){localStorage.clear();location.reload()}">Tüm verileri sıfırla</button><small>Xyronix AI 1.1 · Xyronix Studios</small></div>`}
-/* kurulum */
-function onboard(){$('ob').style.display='flex';let st=0;const draw=()=>{$('obb').innerHTML=st==0?
- `<svg class="logo xl"><use href="#logo"/></svg><h1>Xyronix AI'a hoş geldin</h1><p class="mut">Xyronix Studios tarafından geliştirildi.<br>Tamamen cihazında, çevrimdışı çalışır.</p><input id="obn" placeholder="Adın nedir?" value="${esc(S.user.name)}"><button class="btn pri big" onclick="obNext()">Devam</button>`:
- `<h1>Görünümünü seç</h1><div class="seg">${[['light','Açık'],['dark','Koyu'],['system','Sistem']].map(t=>`<button class="${S.set.theme==t[0]?'on':''}" onclick="setv('theme','${t[0]}');obDraw()">${t[1]}</button>`).join('')}</div><div class="sws" style="margin-top:12px">${['#d97757','#7c6cff','#3b82f6','#10b981','#ec4899'].map(c=>`<button class="sw ${S.set.accent==c?'on':''}" style="background:${c}" onclick="setv('accent','${c}');obDraw()"></button>`).join('')}</div><button class="btn pri big" onclick="obNext()">Başla</button>`;
- if(st==0)$('obn').focus()};window.obDraw=draw;
- window.obNext=()=>{if(st==0){const n=$('obn').value.trim();if(!n){$('obn').focus();return}S.user.name=n;save();st=1;draw()}else{S.user.done=true;save();$('ob').style.display='none';renderChat();useModel(S.model)}};draw()}
-(async()=>{applyTheme();spkUi();renderWs();renderList();renderChat();showPage('chat');HW=await xy.hw();tcwd=HW.home;updP();KB=await xy.kb();
- $('hw').textContent=`RAM ${HW.ram} GB · ${HW.cores} çekirdek`;await refreshCat();
- if(!S.model||!CAT.some(m=>m.file==S.model)){S.model=HW.ram<3?'xyronix-1a-lite.gguf':'xyronix-1a.gguf';if(!S.user.done&&HW.ram<3)S.set.ctx=2048;save()}
- addT('<span class="tc">Xyronix Terminal</span> · komutları buradan çalıştır; sohbetteki bash bloklarını “Terminalde çalıştır” ile buraya gönder.\n\n');
- if(!S.user.done)onboard();else useModel(S.model)})();
-</script></body></html>
+<div id="modal"></div><div id="ob"><div class="box" id="obb"></div></div><div id="toast"></div>
+<script src="ui/risk.js"></script><script src="ui/i18n.js"></script><script src="ui/app.js"></script></body></html>

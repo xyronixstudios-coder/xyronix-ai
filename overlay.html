@@ -1,10 +1,10 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;overflow:hidden;cursor:crosshair;background:#000;user-select:none">
 <img id="i" style="position:fixed;inset:0;width:100%;height:100%"><div id="d" style="position:fixed;inset:0;background:rgba(0,0,0,.45)"></div>
-<div id="s" style="position:fixed;border:2px solid #d97757;display:none;box-shadow:0 0 0 9999px rgba(0,0,0,.45)"></div>
-<div style="position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 18px;border-radius:99px;font:14px system-ui">Fareyle bir alan seç · Esc ile iptal</div>
+<div id="s" style="position:fixed;border:2px solid #8b5cf6;display:none;box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 0 24px #8b5cf6"></div>
+<div id="h" style="position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 18px;border-radius:99px;font:14px system-ui"></div>
 <script>
 const ip=require('electron').ipcRenderer,s=document.getElementById('s'),d=document.getElementById('d'),i=document.getElementById('i');let x0,y0,sel=false;
-ip.on('shot',(_,u)=>{i.src=u});
+ip.on('shot',(_,o)=>{i.src=o.u;document.getElementById('h').textContent=o.hint});
 const box=e=>({x:Math.min(x0,e.clientX),y:Math.min(y0,e.clientY),w:Math.abs(e.clientX-x0),h:Math.abs(e.clientY-y0)});
 onmousedown=e=>{x0=e.clientX;y0=e.clientY;sel=true;d.style.display='none';s.style.display='block'};
 onmousemove=e=>{if(!sel)return;const b=box(e);Object.assign(s.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'})};
