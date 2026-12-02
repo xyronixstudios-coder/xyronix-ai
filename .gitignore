@@ -1,0 +1,10 @@
+node_modules
+dist
+*.gguf
+
+# Xyronix AI binary releases
+*.AppImage
+*.deb
+*.exe
+indir/linux/
+indir/windows/

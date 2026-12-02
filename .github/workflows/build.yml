@@ -2,6 +2,8 @@ name: build
 on: [push, workflow_dispatch]
 env:
   GH_TOKEN: ${{ github.token }}
+  MODEL_URL: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+  LITE_URL: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
 jobs:
   linux:
     runs-on: ubuntu-latest
@@ -11,6 +13,7 @@ jobs:
         with: { node-version: 20 }
       - name: llama.cpp indir
         run: |
+          mkdir -p bin models-bundled
           for T in $(gh release list -R ggml-org/llama.cpp -L 10 --json tagName -q '.[].tagName'); do
             if gh release view "$T" -R ggml-org/llama.cpp --json assets -q '.assets[].name' | grep -q 'bin-ubuntu-x64.tar.gz'; then TAG=$T; break; fi
           done
@@ -21,6 +24,11 @@ jobs:
           S=$(find "$RUNNER_TEMP/l" -name llama-server | head -1)
           cp -r "$(dirname "$S")"/* bin/
           ls bin
+      - name: Xyronix 1a modelini indir
+        run: |
+          curl -L --fail -o models-bundled/xyronix-1a.gguf "$MODEL_URL"
+          curl -L --fail -o models-bundled/xyronix-1a-lite.gguf "$LITE_URL"
+          ls -lh models-bundled
       - run: npm i && npm run build:linux
       - uses: actions/upload-artifact@v4
         with:
@@ -37,6 +45,7 @@ jobs:
       - name: llama.cpp indir
         shell: bash
         run: |
+          mkdir -p bin models-bundled
           for T in $(gh release list -R ggml-org/llama.cpp -L 10 --json tagName -q '.[].tagName'); do
             if gh release view "$T" -R ggml-org/llama.cpp --json assets -q '.assets[].name' | grep -q 'bin-win-cpu-x64.zip'; then TAG=$T; break; fi
           done
@@ -46,6 +55,12 @@ jobs:
           S=$(find "$RUNNER_TEMP/l" -name llama-server.exe | head -1)
           cp -r "$(dirname "$S")"/* bin/
           ls bin
+      - name: Xyronix 1a modelini indir
+        shell: bash
+        run: |
+          curl -L --fail -o models-bundled/xyronix-1a.gguf "$MODEL_URL"
+          curl -L --fail -o models-bundled/xyronix-1a-lite.gguf "$LITE_URL"
+          ls -lh models-bundled
       - run: npm i && npm run build:win
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: "dist/*.exe" }

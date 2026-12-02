@@ -1,25 +1,72 @@
 {
   "name": "xyronix-ai",
   "version": "1.0.0",
-  "description": "Xyronix AI - hafif yerel LLM arayüzü",
+  "description": "Xyronix AI - Xyronix Studios",
   "main": "main.js",
-  "author": "Xyronix <dev@xyronix.local>",
+  "author": "Xyronix Studios <dev@xyronix.local>",
   "license": "MIT",
-  "bin": { "xyronix": "cli.js" },
+  "bin": {
+    "xyronix": "cli.js"
+  },
   "scripts": {
     "start": "electron .",
-    "build:linux": "electron-builder --linux AppImage deb",
-    "build:win": "electron-builder --win nsis",
-    "build:all": "electron-builder -wl"
+    "build:linux": "node scripts/icon.js && electron-builder --linux AppImage deb",
+    "build:win": "node scripts/icon.js && electron-builder --win nsis"
   },
-  "devDependencies": { "electron": "^31.0.0", "electron-builder": "^24.13.3" },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
   "build": {
     "appId": "ai.xyronix.app",
     "productName": "Xyronix AI",
-    "files": ["main.js", "preload.js", "index.html", "models.json", "cli.js"],
-    "extraResources": [{ "from": "bin", "to": "bin" }],
-    "linux": { "target": ["AppImage", "deb"], "category": "Utility", "maintainer": "Xyronix <dev@xyronix.local>" },
-    "win": { "target": "nsis" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "copyright": "Xyronix Studios",
+    "icon": "build/icon.png",
+    "compression": "store",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "overlay.html",
+      "kb.json",
+      "models.json",
+      "cli.js",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      },
+      {
+        "from": "models-bundled",
+        "to": "models-bundled"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "Xyronix Studios <dev@xyronix.local>"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "asarUnpack": [
+      "node_modules/tesseract.js/**",
+      "node_modules/tesseract.js-core/**",
+      "node_modules/@tesseract.js-data/**"
+    ]
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/tur": "^1.0.0"
   }
 }

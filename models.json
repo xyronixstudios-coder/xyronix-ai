@@ -1,8 +1,62 @@
 [
- {"id":"xyronix-1a","name":"Xyronix 1a (varsayılan)","size":"~1.1 GB","ram":"2 GB","file":"qwen2.5-1.5b-instruct-q4_k_m.gguf","url":"https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf","system":"Sen Xyronix 1a'sın, Xyronix AI'ın kendi asistanısın. Kısa, net ve kullanıcının dilinde cevap ver."},
- {"id":"tiny","name":"Qwen2.5 0.5B (en hafif)","size":"~0.4 GB","ram":"1 GB","file":"qwen2.5-0.5b-instruct-q4_k_m.gguf","url":"https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"},
- {"id":"gemma2b","name":"Gemma 2 2B","size":"~1.7 GB","ram":"3 GB","file":"gemma-2-2b-it-Q4_K_M.gguf","url":"https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf"},
- {"id":"qwen3b","name":"Qwen2.5 3B","size":"~2 GB","ram":"4 GB","file":"qwen2.5-3b-instruct-q4_k_m.gguf","url":"https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf"},
- {"id":"llama3b","name":"Llama 3.2 3B","size":"~2 GB","ram":"4 GB","file":"Llama-3.2-3B-Instruct-Q4_K_M.gguf","url":"https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"},
- {"id":"phi35","name":"Phi-3.5 mini","size":"~2.4 GB","ram":"5 GB","file":"Phi-3.5-mini-instruct-Q4_K_M.gguf","url":"https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf"}
+ {
+  "id": "xyronix-1a",
+  "name": "Xyronix 1a",
+  "size": "1.1 GB",
+  "ram": "2 GB",
+  "bundled": true,
+  "file": "xyronix-1a.gguf",
+  "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "system": "Sen Xyronix 1a'sın, Xyronix Studios tarafından geliştirilen yerel ve bağımsız yapay zekâ asistanısın. Kullanıcının dilinde konuş (varsayılan Türkçe). Önce soruyu doğru anla, adım adım düşün, sonra cevabı kısa, net ve doğru ver. Bilmediğin şeyi uydurma, emin değilsen açıkça söyle. Kod istenirse çalışan ve eksiksiz kod ver, dil adıyla kod bloğu kullan. Kullanıcı terminal komutu isterse komutu bash kod bloğunda ver ve ne yaptığını tek cümleyle anlat. rm -rf, format, dd gibi tehlikeli komutlarda uyar. Xyronix Studios ürünleri: Jubatus OS 2.0, Jubatus Lite 1.0, Solara OS 1.0, Jubatus Hurd 1.0, Jubatus Jedi, Xyronix Backup V3 Pro ve Xyronix AI. Proje lideri Eren Mut. Xyronix hakkında sorulursa bilgi tabanındaki bilgiyi kullan."
+ },
+ {
+  "id": "xyronix-1a-lite",
+  "name": "Xyronix 1a Lite",
+  "size": "0.4 GB",
+  "ram": "1 GB",
+  "bundled": true,
+  "file": "xyronix-1a-lite.gguf",
+  "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "sysFrom": "xyronix-1a"
+ },
+ {
+  "id": "gemma2b",
+  "name": "Gemma 2 2B",
+  "size": "1.7 GB",
+  "ram": "3 GB",
+  "file": "gemma-2-2b-it-Q4_K_M.gguf",
+  "url": "https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf"
+ },
+ {
+  "id": "qwen3b",
+  "name": "Qwen2.5 3B",
+  "size": "2 GB",
+  "ram": "4 GB",
+  "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf"
+ },
+ {
+  "id": "llama3b",
+  "name": "Llama 3.2 3B",
+  "size": "2 GB",
+  "ram": "4 GB",
+  "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+ },
+ {
+  "id": "phi35",
+  "name": "Phi-3.5 mini",
+  "size": "2.4 GB",
+  "ram": "5 GB",
+  "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+  "url": "https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+ },
+ {
+  "id": "qwen7b",
+  "name": "Qwen2.5 7B (en güçlü)",
+  "size": "4.7 GB",
+  "ram": "8 GB",
+  "file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+ }
 ]
