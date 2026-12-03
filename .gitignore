@@ -8,3 +8,7 @@ dist
 *.exe
 indir/linux/
 indir/windows/
+core-out
+core-work
+core-bin/*
+!core-bin/.gitkeep

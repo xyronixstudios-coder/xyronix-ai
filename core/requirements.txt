@@ -1,0 +1,5 @@
+pypdf
+pillow
+vosk
+av
+pypdfium2

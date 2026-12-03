@@ -10,9 +10,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - name: llama.cpp indir
         run: |
-          mkdir -p bin models-bundled
+          mkdir -p bin models-bundled core-bin
           for T in $(gh release list -R ggml-org/llama.cpp -L 10 --json tagName -q '.[].tagName'); do
             if gh release view "$T" -R ggml-org/llama.cpp --json assets -q '.assets[].name' | grep -q 'bin-ubuntu-x64.tar.gz'; then TAG=$T; break; fi
           done
@@ -23,6 +25,13 @@ jobs:
           S=$(find "$RUNNER_TEMP/l" -name llama-server | head -1)
           cp -r "$(dirname "$S")"/* bin/
           ls bin
+      - name: Python çekirdeğini derle (başarısız olursa uygulama yine derlenir)
+        continue-on-error: true
+        run: |
+          pip install pyinstaller pypdf pillow vosk av pypdfium2
+          pyinstaller --onefile --name xyronix-core --distpath core-out --workpath core-work --specpath core-work --collect-all vosk --collect-all av --collect-all pypdfium2 core/xyronix_core.py
+          cp core-out/xyronix-core* core-bin/
+          ls -la core-bin
       - name: Xyronix 1a modelini indir
         run: |
           curl -L --fail -o models-bundled/xyronix-1a.gguf "$MODEL_URL"
@@ -40,10 +49,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - name: llama.cpp indir
         shell: bash
         run: |
-          mkdir -p bin models-bundled
+          mkdir -p bin models-bundled core-bin
           for T in $(gh release list -R ggml-org/llama.cpp -L 10 --json tagName -q '.[].tagName'); do
             if gh release view "$T" -R ggml-org/llama.cpp --json assets -q '.assets[].name' | grep -q 'bin-win-cpu-x64.zip'; then TAG=$T; break; fi
           done
@@ -53,6 +64,14 @@ jobs:
           S=$(find "$RUNNER_TEMP/l" -name llama-server.exe | head -1)
           cp -r "$(dirname "$S")"/* bin/
           ls bin
+      - name: Python çekirdeğini derle (başarısız olursa uygulama yine derlenir)
+        continue-on-error: true
+        shell: bash
+        run: |
+          pip install pyinstaller pypdf pillow vosk av pypdfium2
+          pyinstaller --onefile --name xyronix-core --distpath core-out --workpath core-work --specpath core-work --collect-all vosk --collect-all av --collect-all pypdfium2 core/xyronix_core.py
+          cp core-out/xyronix-core* core-bin/
+          ls -la core-bin
       - name: Xyronix 1a modelini indir
         shell: bash
         run: |

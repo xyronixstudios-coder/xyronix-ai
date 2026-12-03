@@ -1,7 +1,53 @@
 [
- {"id":"xyronix-1a","name":"Xyronix 1a","base":"Gemma 3 1B","size":"0.8 GB","ram":"2 GB","bundled":true,"file":"xyronix-1a.gguf","url":"https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf"},
- {"id":"xyronix-1a-plus","name":"Xyronix 1a Plus","base":"Gemma 3 4B","size":"2.5 GB","ram":"5 GB","file":"xyronix-1a-plus.gguf","url":"https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf"},
- {"id":"tiny","name":"Qwen2.5 0.5B (minimum RAM)","base":"Qwen2.5 0.5B","size":"0.4 GB","ram":"1 GB","file":"qwen2.5-0.5b-instruct-q4_k_m.gguf","url":"https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"},
- {"id":"llama3b","name":"Llama 3.2 3B","base":"Llama 3.2 3B","size":"2 GB","ram":"4 GB","file":"Llama-3.2-3B-Instruct-Q4_K_M.gguf","url":"https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"},
- {"id":"qwen7b","name":"Qwen2.5 7B (strongest)","base":"Qwen2.5 7B","size":"4.7 GB","ram":"8 GB","file":"Qwen2.5-7B-Instruct-Q4_K_M.gguf","url":"https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"}
+ {
+  "id": "xyronix-1a",
+  "name": "Xyronix 1a",
+  "base": "Gemma 3 1B",
+  "size": "0.8 GB",
+  "ram": "2 GB",
+  "bundled": true,
+  "file": "xyronix-1a.gguf",
+  "url": "https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf"
+ },
+ {
+  "id": "xyronix-1a-plus",
+  "name": "Xyronix 1a Plus",
+  "base": "Gemma 3 4B",
+  "size": "2.5 GB + 0.9 GB",
+  "ram": "5 GB",
+  "file": "xyronix-1a-plus.gguf",
+  "url": "https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf",
+  "vision": true,
+  "mmproj": {
+   "file": "xyronix-1a-plus-mmproj.gguf",
+   "url": "https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/mmproj-model-f16.gguf"
+  }
+ },
+ {
+  "id": "tiny",
+  "name": "Qwen2.5 0.5B (minimum RAM)",
+  "base": "Qwen2.5 0.5B",
+  "size": "0.4 GB",
+  "ram": "1 GB",
+  "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+ },
+ {
+  "id": "llama3b",
+  "name": "Llama 3.2 3B",
+  "base": "Llama 3.2 3B",
+  "size": "2 GB",
+  "ram": "4 GB",
+  "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+ },
+ {
+  "id": "qwen7b",
+  "name": "Qwen2.5 7B (strongest)",
+  "base": "Qwen2.5 7B",
+  "size": "4.7 GB",
+  "ram": "8 GB",
+  "file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "url": "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+ }
 ]

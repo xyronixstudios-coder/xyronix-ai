@@ -1,11 +1,12 @@
 const { app, BrowserWindow, ipcMain, dialog, desktopCapturer, screen, globalShortcut } = require('electron');
+const X = require('./main-extra.js');
 const { spawn } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path'), https = require('https');
 const HOME = path.join(os.homedir(), '.xyronix'), MODELS = path.join(HOME, 'models'), PORT = 8765, RES = process.resourcesPath || '';
 fs.mkdirSync(MODELS, { recursive: true });
 const risk = require('./ui/risk.js');
 let CFG = {}; try { CFG = JSON.parse(fs.readFileSync(path.join(HOME, 'config.json'))); } catch {}
-let srv = null, win, procs = {};
+let srv = null, win, procs = {}, EXTRA_MM = null;
 const send = (c, d) => win && !win.isDestroyed() && win.webContents.send(c, d);
 const catalog = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'models.json')));
 function modelPath(file) {
@@ -34,9 +35,9 @@ function download(url, dest, onP, n = 0) {
 function stop() { if (srv) { const s = srv; srv = null; s.kill(); } }
 function start(file, ctx) {
   stop();
-  const args = ['-m', file, '--host', '127.0.0.1', '--port', String(PORT), '-c', String(ctx || 4096), '-t', String(os.cpus().length >= 4 ? Math.ceil(os.cpus().length / 2) : os.cpus().length), '-np', '1', '-b', '256', '-ub', '128', '--no-webui'];
+  const args = ['-m', file, '--host', '127.0.0.1', '--port', String(PORT), '-c', String(ctx || 4096), '-t', String(os.cpus().length >= 4 ? Math.ceil(os.cpus().length / 2) : os.cpus().length), '-np', '1', '-b', '256', '-ub', '128', '--no-webui', ...(EXTRA_MM ? ['--mmproj', EXTRA_MM] : [])];
   const s = spawn(findServer(), args, { stdio: ['ignore', 'ignore', 'pipe'] }); srv = s; let tail = '';
-  s.stderr.on('data', d => { tail = (tail + d).slice(-600); });
+  s.stderr.on('data', d => { tail = (tail + d).slice(-600); X.log('llama: ' + d); });
   s.on('error', e => { tail = e.message; });
   s.on('exit', c => { if (srv === s) { srv = null; send('engine', { error: 'Motor kapandı: ' + (tail.trim().split('\n').pop() || c) }); } });
   return s;
@@ -73,6 +74,7 @@ async function ocr(buf) {
 app.whenReady().then(() => {
   win = new BrowserWindow({ width: 1240, height: 800, minWidth: 820, minHeight: 560, title: 'Xyronix AI', icon: path.join(__dirname, 'build', 'icon.png'), transparent: !!CFG.transparent, backgroundColor: CFG.transparent ? '#00000000' : '#07080f', autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), webSecurity: false } });
   win.setMenuBarVisibility(false);
+  global.XYWIN = win;
   win.loadFile('index.html');
   globalShortcut.register('CommandOrControl+Shift+X', () => send('snap:hotkey', 1));
 });
@@ -80,7 +82,7 @@ app.on('will-quit', () => globalShortcut.unregisterAll());
 app.on('window-all-closed', () => { stop(); Object.values(procs).forEach(p => p.kill()); app.quit(); });
 ipcMain.handle('hw', () => ({ ram: +(os.totalmem() / 2 ** 30).toFixed(1), cores: os.cpus().length, user: os.userInfo().username, home: os.homedir(), platform: process.platform }));
 ipcMain.handle('catalog', () => {
-  const c = catalog().map(m => ({ ...m, local: !!modelPath(m.file) })), known = new Set(c.map(m => m.file));
+  const c = catalog().map(m => ({ ...m, local: !!modelPath(m.file), mmLocal: m.mmproj ? !!modelPath(m.mmproj.file) : true })), known = new Set(c.map(m => m.file));
   for (const f of fs.readdirSync(MODELS)) if (f.endsWith('.gguf') && !known.has(f)) c.push({ id: f, name: f.replace('.gguf', ''), file: f, local: true, custom: true });
   return c;
 });
@@ -89,7 +91,8 @@ ipcMain.handle('import', async () => {
   const r = await dialog.showOpenDialog(win, { filters: [{ name: 'GGUF', extensions: ['gguf'] }] });
   if (r.canceled) return null; const d = path.join(MODELS, path.basename(r.filePaths[0])); fs.copyFileSync(r.filePaths[0], d); return path.basename(d);
 });
-ipcMain.handle('load', async (_, file, ctx) => {
+ipcMain.handle('load', async (_, file, ctx, mm) => {
+  EXTRA_MM = mm ? modelPath(mm) : null;
   const p = modelPath(file); if (!p) return { ok: false, error: 'Model dosyası bulunamadı' };
   const s = start(p, ctx); const ok = await ready(s); return { ok, error: ok ? '' : 'Model başlatılamadı (bin/ içinde llama-server var mı?)' };
 });
@@ -129,3 +132,4 @@ ipcMain.handle('snap', async (_, hint) => {
 });
 ipcMain.handle('cfg', (_, patch) => { if (patch) { Object.assign(CFG, patch); fs.writeFileSync(path.join(HOME, 'config.json'), JSON.stringify(CFG)); } return CFG; });
 ipcMain.handle('relaunch', () => { app.relaunch(); app.exit(0); });
+ipcMain.handle('unload', () => { stop(); return true; });

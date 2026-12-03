@@ -1,0 +1,16 @@
+.bar{height:8px;border-radius:99px;background:var(--hv);overflow:hidden;margin:8px 0 4px}
+.barf{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .35s}
+.barf.run{background-image:linear-gradient(135deg,rgba(255,255,255,.28) 25%,transparent 25% 50%,rgba(255,255,255,.28) 50% 75%,transparent 75%),linear-gradient(90deg,var(--a1),var(--a2));background-size:28px 28px,100% 100%;animation:stripe 1s linear infinite}
+@keyframes stripe{to{background-position:28px 0,0 0}}
+.row2{display:flex;gap:8px}.row2 input{flex:1;min-width:0}
+.eng{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
+.drow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--hv);margin-top:6px}.drow b{min-width:150px}.drow span{flex:1;color:var(--mut);font-size:.85rem;overflow-wrap:anywhere}.drow.ok svg{color:#34d399}.drow.bad svg{color:#f87171}
+#dlog{margin-top:10px;font:.75rem/1.4 ui-monospace,monospace;width:100%}
+.stc small{display:block}
+#pc{position:absolute;inset:0;width:100%;height:100%}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a1) 20%,transparent),transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);left:60%;top:40%}
+html[data-anim=off] #glow,html[data-s=mono] #glow{display:none}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}@keyframes rip{to{transform:scale(4);opacity:0}}
+.btn,.sendb,.newc,.ib{position:relative;overflow:hidden}
+.ib.rec{overflow:visible}.ib.rec::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;animation:ring 1.2s infinite}@keyframes ring{to{transform:scale(1.7);opacity:0}}
+.msg.assistant .ab{animation:rise .5s both}

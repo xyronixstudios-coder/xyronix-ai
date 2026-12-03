@@ -1,6 +1,6 @@
 {
   "name": "xyronix-ai",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Xyronix AI - Xyronix Studios",
   "main": "main.js",
   "author": "Xyronix Studios <dev@xyronix.local>",
@@ -25,6 +25,7 @@
     "compression": "store",
     "files": [
       "main.js",
+      "main-extra.js",
       "preload.js",
       "index.html",
       "overlay.html",
@@ -42,6 +43,10 @@
       {
         "from": "models-bundled",
         "to": "models-bundled"
+      },
+      {
+        "from": "core-bin",
+        "to": "core"
       }
     ],
     "linux": {
