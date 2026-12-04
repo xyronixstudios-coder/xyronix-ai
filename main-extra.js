@@ -206,4 +206,4 @@ ipcMain.handle('diag', async () => {
   const tts = ['spd-say', 'espeak-ng', 'espeak'].filter(which), ttsOk = process.platform === 'win32' || process.platform === 'darwin' || tts.length > 0;
   return { platform: process.platform + ' ' + process.arch + ' · electron ' + process.versions.electron, session: process.env.XDG_SESSION_TYPE || '-', engine: { ok: !!ep, path: ep || '' }, models, core, capture: cap, ocr, tts: { ok: ttsOk, info: ttsOk ? (tts.join(', ') || 'sistem sesi') : 'spd-say / espeak-ng kur' }, log: LOG.slice(-80) };
 });
-module.exports = { log };
+module.exports = { log, dls, MODELS, PROV, getKey: p => dec(readKeys()[p]) };

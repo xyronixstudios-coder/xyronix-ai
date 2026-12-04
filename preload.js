@@ -5,5 +5,7 @@ contextBridge.exposeInMainWorld('xy', {
   kb: () => ipc.invoke('kb'), snap: h => ipc.invoke('snap', h), snap2: (h, o) => ipc.invoke('snap2', h, o), ocr: b => ipc.invoke('ocr', b), tts: (t, l) => ipc.invoke('tts:say', t, l), ttsStop: () => ipc.invoke('tts:stop'),
   dlStart: (i, u, f) => ipc.invoke('dl:start', i, u, f), dlCancel: i => ipc.invoke('dl:cancel', i), coreInfo: () => ipc.invoke('core:info'), diag: () => ipc.invoke('diag'),
   apiStream: (i, r) => ipc.invoke('api:stream', i, r), apiAbort: i => ipc.invoke('api:abort', i), apiModels: (p, b) => ipc.invoke('api:models', p, b), keySet: (p, v) => ipc.invoke('key:set', p, v), keyHas: () => ipc.invoke('key:has'),
+  engStart: (f, c, m, t) => ipc.invoke('eng:start', f, c, m, t), engEnsure: () => ipc.invoke('eng:ensure'), engStop: () => ipc.invoke('eng:stop'), dlRemove: (i, f) => ipc.invoke('dl:remove', i, f),
+  imgGen: r => ipc.invoke('img:gen', r), imgSave: (i, u) => ipc.invoke('img:save', i, u), imgRead: p => ipc.invoke('img:read', p), imgDel: p => ipc.invoke('img:del', p), imgExport: p => ipc.invoke('img:export', p),
   on: (ch, fn) => ipc.on(ch, (_, d) => fn(d))
 });

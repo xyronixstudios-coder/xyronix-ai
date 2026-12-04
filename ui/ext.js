@@ -71,16 +71,16 @@ window.snap=async function(){if(snapping)return;snapping=true;const r=await xy.s
 /* ---- gönderme ---- */
 function mkSys(q){let s=baseSys();if(S.eng.t=='api')s=s.replace('You are Xyronix 1a, the local, independent AI assistant of Xyronix Studios, running fully offline inside Xyronix AI.','You are the AI assistant inside Xyronix AI, an app by Xyronix Studios.');return s+(S.user.name?' The user\'s name is '+S.user.name+'.':'')+(S.set.sys?' '+S.set.sys:'')+kbCtx(q)}
 window.send=async function(o){o=o||{};if(busy){ctl.abort();return}let text=(o.text!=null?o.text:$('box').value).trim();if(!text&&!files.length)return;
- if(status!='ready'){toast(T(status=='load'?'loading':'nomodel'));return}if(rec)await stopRec(true);if(o.text==null)agentDepth=0;
+ if(!(await ensureReady())){toast(T('nomodel'));return}if(rec)await stopRec(true);if(o.text==null)agentDepth=0;
  const vis=visionOn(),imgs=[];if(!text&&files.some(f=>f.full))text=T('shot_q');
  let content=text,show=o.show||text,img=null;
  for(const f of files){if(f.full){img=img||f.img;if(vis){imgs.push(f.full);content+=`\n[Image attached: ${f.name}]`}else content+=`\n\n[OCR text from image "${f.name}"]\n${F}\n${f.text||'(no text found)'}\n${F}`}else{content+=`\n\n[File: ${f.name}]\n${F}\n${f.text}\n${F}`;show+=`\n\n[${f.name}]`}}
  files=[];chips();if(o.text==null){$('box').value='';autosize()}
  if(!cur){cur={id:Date.now(),ws:$('ws').value,title:(show||'Chat').slice(0,32),h:[]};S.chats.unshift(cur)}
  cur.h.push({role:'user',content,show,img});renderChat();renderList();const el=msgNode({role:'assistant',content:''});el.innerHTML='<span class="orb"></span>';sc();
- busy=true;setSend(true);ctl=new AbortController();let out='',fin='';const api=S.eng.t=='api',sp=mkSys(text),budget=api?60000:Math.max(1500,S.set.ctx*3-sp.length-S.set.maxTok*3);
+ busy=true;setSend(true);ctl=new AbortController();let out='',fin='';const api=S.eng.t=='api',sp=mkSys(text),budget=api?60000:localBudget(sp.length);
  const msgs=[{role:'system',content:sp},...trimH(cur.h,budget).map(m=>({role:m.role,content:m.content}))];if(imgs.length)msgs[msgs.length-1].images=imgs;
- try{const r=await stream(msgs,t=>{out=t;el.innerHTML=md(t);sc()},{signal:ctl.signal,temp:+S.set.temp,max:api?Math.max(2048,+S.set.maxTok):+S.set.maxTok});out=r.text;fin=r.fin}
+ try{const r=await stream(msgs,t=>{out=t;el.innerHTML=md(t);sc()},{signal:ctl.signal,temp:+S.set.temp,max:api?Math.max(2048,+S.set.maxTok):Math.min(+S.set.maxTok,Math.floor(S.set.ctx/3))});out=r.text;fin=r.fin}
  catch(e){if(e.name!='AbortError'&&!out)el.textContent=T('err')+e.message}
  if(out)cur.h.push({role:'assistant',content:out});else if(!el.textContent.startsWith(T('err')))el.textContent=T('stopped');
  if(fin=='length'&&out){const b=document.createElement('button');b.className='btn cont';b.textContent=T('cont');b.onclick=()=>{b.remove();send({text:'Continue exactly where you stopped.',show:'… '+T('cont')})};el.parentNode.appendChild(b)}
@@ -117,4 +117,5 @@ window.runDiag=async function(){const R=$('diagr');R.innerHTML='<span class="orb
  R.innerHTML=rows.map(r=>`<div class="drow ${r[1]?'ok':'bad'}">${ic(r[1]?'check':'alert')}<b>${esc(r[0])}</b><span>${esc(r[2])}</span></div>`).join('')+`<textarea id="dlog" readonly rows="10">${esc(d.log.join('\n'))}</textarea><button class="btn" style="width:fit-content;margin-top:8px" onclick="copy($('dlog').value)">${T('copy')}</button>`};
 /* ---- ayarlar: ek kart ---- */
 const _rs=window.renderSet;window.renderSet=function(){_rs();const s=S.set;$('setb').insertAdjacentHTML('beforeend',`<div class="card sec"><h3>${T('s_voice2')}</h3><label>${T('stt_lang')}</label><select onchange="setv('sttLang',this.value)"><option value="">${T('auto')}</option>${Object.keys(STTL).map(c=>`<option value="${c}" ${s.sttLang==c?'selected':''}>${nm(c)}</option>`).join('')}</select><label class="chk"><input type="checkbox" ${s.voiceSend!==false?'checked':''} onchange="setv('voiceSend',this.checked)"> ${T('voice_send')}</label><label class="chk"><input type="checkbox" ${s.voiceLoop?'checked':''} onchange="setv('voiceLoop',this.checked)"> ${T('voice_loop')}</label></div>`)};
+window.__x={DL,PROVS,PN,apiStream,fmtB,fmtT,dlText,dlBar,coreJ,sleep,fit,visionOn,setVision:v=>{curVision=v},setKey:k=>{hasKey=k}};
 })();

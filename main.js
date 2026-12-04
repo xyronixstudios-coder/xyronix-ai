@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, dialog, desktopCapturer, screen, globalShortcut } = require('electron');
 const X = require('./main-extra.js');
+require('./main-engine.js');
 const { spawn } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path'), https = require('https');
 const HOME = path.join(os.homedir(), '.xyronix'), MODELS = path.join(HOME, 'models'), PORT = 8765, RES = process.resourcesPath || '';

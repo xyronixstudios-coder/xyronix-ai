@@ -1,6 +1,6 @@
 {
   "name": "xyronix-ai",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Xyronix AI - Xyronix Studios",
   "main": "main.js",
   "author": "Xyronix Studios <dev@xyronix.local>",
@@ -26,6 +26,7 @@
     "files": [
       "main.js",
       "main-extra.js",
+      "main-engine.js",
       "preload.js",
       "index.html",
       "overlay.html",
