@@ -23,7 +23,7 @@ function killStale() {
 const E = { proc: null, port: 0, params: null, want: false, starting: null, tail: '', crashes: [] };
 function argsFor(p, port, full) {
   const a = ['-m', p.file, '--host', '127.0.0.1', '--port', String(port), '-c', String(p.ctx || 4096), '-t', String(thr()), '-np', '1'];
-  if (full) { a.push('-b', '256', '-ub', '128', '--no-webui', '--context-shift'); if (p.tpl) a.push('--chat-template', p.tpl); }
+  if (full) a.push('-b', '256', '-ub', '128', '--no-webui', '--context-shift', '--jinja');
   if (p.mm) a.push('--mmproj', p.mm);
   return a;
 }
@@ -39,6 +39,12 @@ async function launch(p, full) {
     await sleep(1000);
   }
   try { proc.kill(); } catch {} return { ok: false, code: 'timeout' };
+}
+async function templateOk(port) {
+  try {
+    const r = await fetch(`http://127.0.0.1:${port}/apply-template`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'system', content: 'SYSMARK' }, { role: 'user', content: 'USERMARK' }] }) });
+    if (!r.ok) return true; const p = String((await r.json()).prompt || ''); return p.includes('USERMARK') && p.includes('SYSMARK');
+  } catch { return true; }
 }
 function friendly(tail, code) {
   const t = tail + ' ' + code;
@@ -61,6 +67,11 @@ function engStart(p) {
     let r = await launch(p, true);
     if (!r.ok && r.code !== 'timeout' && !/bellek|memory/i.test(E.tail)) { log('isteğe bağlı bayraklar olmadan yeniden deneniyor (' + r.code + ')'); r = await launch(p, false); }
     if (!r.ok) return { ok: false, error: friendly(E.tail, r.code) };
+    if (!(await templateOk(r.port))) {
+      log('sohbet şablonu bozuk görünüyor, ek bayraklar olmadan yeniden başlatılıyor'); try { r.proc.kill(); } catch {} await sleep(500);
+      r = await launch(p, false); if (!r.ok) return { ok: false, error: friendly(E.tail, r.code) };
+      if (!(await templateOk(r.port))) log('uyarı: sohbet şablonu doğrulanamadı');
+    }
     E.proc = r.proc; E.port = r.port; E.params = p; E.want = true; try { fs.writeFileSync(PIDF, String(r.proc.pid)); } catch {}
     r.proc.on('exit', c => onExit(r.proc, c));
     log('motor hazır: port ' + r.port); return { ok: true, port: r.port };

@@ -20,7 +20,9 @@ async function localStream(msgs,on,o){const m2=msgs.map(m=>m.images&&m.images.le
   for(const l of ls)if(l.startsWith('data: {')){try{const j=JSON.parse(l.slice(6)),c=j.choices[0];out+=(c.delta&&c.delta.content)||'';if(c.finish_reason)fin=c.finish_reason;if(j.error)throw new Error(j.error.message||'server')}catch(e){if(e.message&&!/JSON|Unexpected/.test(e.message))throw e}on(out)}}
  if(!out&&!fin)throw new Error('empty response');return{text:out,fin}}
 function shrink(msgs,t){const sys=msgs[0],keep=msgs.slice(1).slice(t==1?-3:-1);while(keep.length&&keep[0].role!='user')keep.shift();if(!keep.length)return msgs;const l=keep[keep.length-1];if(t>1&&l.content.length>3000)keep[keep.length-1]=Object.assign({},l,{content:l.content.slice(0,3000)+'\n…'});return[sys,...keep]}
-window.stream=async function(msgs,on,o){if(S.eng.t=='api')return X.apiStream(msgs,on,o);let tries=0;
+function normMsgs(ms){const out=[];for(const m of ms){const l=out[out.length-1];if(l&&l.role==m.role&&m.role!='system'){l.content+='\n\n'+m.content;if(m.images)l.images=[...(l.images||[]),...m.images]}else out.push(Object.assign({},m))}
+ const sys=out.filter(m=>m.role=='system'),rest=out.filter(m=>m.role!='system');while(rest.length&&rest[0].role!='user')rest.shift();return[...sys.slice(0,1),...rest]}
+window.stream=async function(msgs,on,o){msgs=normMsgs(msgs);if(S.eng.t=='api')return X.apiStream(msgs,on,o);let tries=0;
  for(;;){try{if(!ENGPORT)await ensureEngine();return await localStream(msgs,on,o)}catch(e){if(e.name=='AbortError')throw e;const m=String(e.message||e);
   if(tries<2&&/context|exceed|too long|n_ctx|truncat|prompt|empty response/i.test(m)){tries++;msgs=shrink(msgs,tries);continue}
   if(tries<2&&/Failed to fetch|NetworkError|fetch failed|ECONN|Load failed/i.test(m)){tries++;ENGPORT=0;await sleep(800);continue}
